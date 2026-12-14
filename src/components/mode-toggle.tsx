@@ -15,9 +15,10 @@ export function ModeToggle({ className }: { className?: string }) {
       size="icon"
       className={cn(className)}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      aria-label="Toggle color theme"
     >
-      <SunIcon className="h-full w-full" />
-      <MoonIcon className="hidden h-full w-full" />
+      <SunIcon className="h-full w-full" aria-hidden />
+      <MoonIcon className="hidden h-full w-full" aria-hidden />
     </Button>
   );
 }

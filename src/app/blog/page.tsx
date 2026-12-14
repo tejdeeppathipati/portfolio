@@ -16,12 +16,18 @@ export const metadata: Metadata = {
     title: "Blog",
     description: "Thoughts on software development, life, and more.",
   },
+  alternates: {
+    canonical: "/blog",
+  },
+  robots: allPosts.some((post) => post.published)
+    ? undefined
+    : { index: false, follow: false },
 };
 
 const BLUR_FADE_DELAY = 0.04;
 
 export default function BlogPage() {
-  const posts = allPosts;
+  const posts = allPosts.filter((post) => post.published);
   const sortedPosts = [...posts].sort((a, b) => {
     if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
       return -1;

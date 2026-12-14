@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -27,6 +28,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
   ...props
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const shouldReduceMotion = useReducedMotion()
   const containerRef = useRef<HTMLDivElement>(null)
   const [isInView, setIsInView] = useState(false)
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 })
@@ -164,16 +166,26 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     if (!ctx) return
 
     let animationFrameId: number
-    let gridParams: ReturnType<typeof setupCanvas>
-
     const updateCanvasSize = () => {
       const newWidth = width || container.clientWidth
       const newHeight = height || container.clientHeight
       setCanvasSize({ width: newWidth, height: newHeight })
-      gridParams = setupCanvas(canvas, newWidth, newHeight)
+      return setupCanvas(canvas, newWidth, newHeight)
     }
 
-    updateCanvasSize()
+    let gridParams = updateCanvasSize()
+
+    if (shouldReduceMotion) {
+      drawGrid(
+        ctx,
+        canvas.width,
+        canvas.height,
+        gridParams.cols,
+        gridParams.rows,
+        gridParams.squares,
+        gridParams.dpr
+      )
+    }
 
     let lastTime = 0
     const animate = (time: number) => {
@@ -196,7 +208,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     }
 
     const resizeObserver = new ResizeObserver(() => {
-      updateCanvasSize()
+      gridParams = updateCanvasSize()
     })
 
     resizeObserver.observe(container)
@@ -210,7 +222,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 
     intersectionObserver.observe(canvas)
 
-    if (isInView) {
+    if (isInView && !shouldReduceMotion) {
       animationFrameId = requestAnimationFrame(animate)
     }
 
@@ -219,7 +231,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
     }
-  }, [setupCanvas, updateSquares, drawGrid, width, height, isInView])
+  }, [setupCanvas, updateSquares, drawGrid, width, height, isInView, shouldReduceMotion])
 
   return (
     <div

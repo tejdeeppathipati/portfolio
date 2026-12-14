@@ -8,8 +8,14 @@ import { mdxComponents } from "@/mdx-components";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+export const dynamicParams = false;
+
+function resolveUrl(value: string) {
+  return new URL(value, DATA.url).toString();
+}
+
 function getSortedPosts() {
-  return [...allPosts].sort((a, b) => {
+  return allPosts.filter((post) => post.published).sort((a, b) => {
     if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
       return -1;
     }
@@ -18,9 +24,11 @@ function getSortedPosts() {
 }
 
 export async function generateStaticParams() {
-  return allPosts.map((post) => ({
+  const params = allPosts.filter((post) => post.published).map((post) => ({
     slug: post._meta.path.replace(/\.mdx$/, ""),
   }));
+
+  return params.length > 0 ? params : [{ slug: "__unpublished" }];
 }
 
 export async function generateMetadata({
@@ -31,7 +39,9 @@ export async function generateMetadata({
   }>;
 }): Promise<Metadata | undefined> {
   const { slug } = await params;
-  const post = allPosts.find((p) => p._meta.path.replace(/\.mdx$/, "") === slug);
+  const post = allPosts.find(
+    (p) => p.published && p._meta.path.replace(/\.mdx$/, "") === slug
+  );
 
   if (!post) {
     return undefined;
@@ -56,7 +66,7 @@ export async function generateMetadata({
       ...(image && {
         images: [
           {
-            url: `${DATA.url}${image}`,
+            url: resolveUrl(image),
           },
         ],
       }),
@@ -66,8 +76,11 @@ export async function generateMetadata({
       title,
       description,
       ...(image && {
-        images: [`${DATA.url}${image}`],
+        images: [resolveUrl(image)],
       }),
+    },
+    alternates: {
+      canonical: `/blog/${slug}`,
     },
   };
 }
@@ -101,15 +114,16 @@ export default async function Blog({
     "@type": "BlogPosting",
     headline: post.title,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     description: post.summary,
     image: post.image
-      ? `${DATA.url}${post.image}`
+      ? resolveUrl(post.image)
       : `${DATA.url}/blog/${slug}/opengraph-image`,
     url: `${DATA.url}/blog/${slug}`,
     author: {
       "@type": "Person",
       name: DATA.name,
+      url: DATA.url,
     },
   }).replace(/</g, "\\u003c");
 

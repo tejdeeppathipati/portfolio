@@ -24,10 +24,11 @@ export const DATA = {
   location: "Fairfax, Virginia",
   locationLink: "https://www.google.com/maps/place/Fairfax,+VA",
   description:
-    "Software engineer building reliable AI systems, data platforms, and backend products.",
+    "Software engineer turning complex workflows into reliable AI products.",
   summary:
-    "I’m a Computer Science graduate from [George Mason University](https://www.gmu.edu/) who enjoys turning ambitious ideas into dependable software. My work spans AI agents, retrieval systems, data engineering, and backend APIs—with a focus on clear architecture, measurable reliability, and products people can actually use. I’m currently building production services at Miraivant Advisory and exploring grounded AI systems in my own projects.",
+    "I’m a Computer Science graduate from [George Mason University](https://www.gmu.edu/) who enjoys turning ambitious ideas into dependable software. My work spans AI agents, retrieval systems, data engineering, and backend APIs—with a focus on clear architecture, measurable reliability, and products people can actually use. I’m currently building solutions for Fortune 500 clients at Coforge and exploring grounded AI systems in my own projects.",
   avatarUrl: "/tejdeep-pathipati-image.jpeg",
+  portraitUrl: "/tejdeep-pathipati-cutout.png",
   skills: [
     { name: "Python", icon: Python },
     { name: "TypeScript", icon: Typescript },
@@ -81,12 +82,24 @@ export const DATA = {
   },
   work: [
     {
+      company: "Coforge",
+      href: "https://www.coforge.com",
+      badges: [],
+      location: "Princeton, NJ",
+      title: "Associate Forward Deployed Engineer",
+      logoUrl: "/coforge-logo.png",
+      start: "Oct 2026",
+      end: "Present",
+      description:
+        "Building solutions for Fortune 500 clients as a forward deployed engineer at Monentuum Blue, a Coforge company.",
+    },
+    {
       company: "Miraivant Advisory",
       href: "https://miraivant.com",
       badges: [],
       location: "Rockville, MD",
       title: "Software / AI Engineer",
-      logoUrl: "",
+      logoUrl: "/miraivant-logo.png",
       start: "Jun 2026",
       end: "Present",
       description:
@@ -130,6 +143,7 @@ export const DATA = {
   projects: [
     {
       title: "Replic",
+      visual: "replic",
       href: "https://github.com/tejdeeppathipati/Replic",
       dates: "Nov 2025 – Present",
       active: true,
@@ -148,6 +162,7 @@ export const DATA = {
     },
     {
       title: "MoveOS",
+      visual: "moveos",
       href: "https://github.com/tejdeeppathipati/short-term-relocation-agent",
       dates: "Jun 2026 – Present",
       active: true,
@@ -166,6 +181,7 @@ export const DATA = {
     },
     {
       title: "FINRA Compliance RAG",
+      visual: "finra",
       href: "https://github.com/tejdeeppathipati/FINRA-Compliance-RAG-System",
       dates: "Jul 2026 – Present",
       active: true,
@@ -184,6 +200,7 @@ export const DATA = {
     },
     {
       title: "TennisIQ",
+      visual: "tennisiq",
       href: "https://github.com/tejdeeppathipati/TennisIQ",
       dates: "Feb 2026 – Apr 2026",
       active: false,

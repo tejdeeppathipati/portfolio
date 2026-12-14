@@ -13,6 +13,7 @@ const posts = defineCollection({
         publishedAt: z.string(),
         updatedAt: z.string().optional(),
         author: z.string().optional(),
+        published: z.boolean().default(false),
         summary: z.string(),
         image: z.string().optional(),
         content: z.string(),

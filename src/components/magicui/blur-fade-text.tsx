@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion, Variants } from "motion/react";
+import { motion, useReducedMotion, Variants } from "motion/react";
 import { useMemo } from "react";
 
 interface BlurFadeTextProps {
@@ -16,6 +16,7 @@ interface BlurFadeTextProps {
   delay?: number;
   yOffset?: number;
   animateByCharacter?: boolean;
+  as?: "h1" | "p" | "span";
 }
 const BlurFadeText = ({
   text,
@@ -26,7 +27,9 @@ const BlurFadeText = ({
   delay = 0,
   yOffset = 8,
   animateByCharacter = false,
+  as = "span",
 }: BlurFadeTextProps) => {
+  const shouldReduceMotion = useReducedMotion();
   const defaultVariants: Variants = {
     hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
     visible: { y: 0, opacity: 1, filter: "blur(0px)" },
@@ -36,7 +39,7 @@ const BlurFadeText = ({
 
   if (animateByCharacter) {
     return (
-      <div className="flex">
+      <div className="flex min-w-0 w-full flex-wrap">
         {characters.map((char, i) => {
           const charVariants: Variants = {
             hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
@@ -49,11 +52,11 @@ const BlurFadeText = ({
               animate="visible"
               variants={charVariants}
               transition={{
-                duration,
-                delay: delay + i * characterDelay,
+                duration: shouldReduceMotion ? 0 : duration,
+                delay: shouldReduceMotion ? 0 : delay + i * characterDelay,
                 ease: "easeOut",
               }}
-              className={cn("inline-block", className)}
+              className={cn("blur-fade-text inline-block min-w-0 max-w-full", className)}
               style={{ width: char.trim() === "" ? "0.2em" : "auto" }}
             >
               {char}
@@ -64,21 +67,23 @@ const BlurFadeText = ({
     );
   }
 
+  const MotionText = as === "h1" ? motion.h1 : as === "p" ? motion.p : motion.span;
+
   return (
-    <div className="flex">
-      <motion.span
+    <div className="flex min-w-0 w-full">
+      <MotionText
         initial="hidden"
         animate="visible"
         variants={combinedVariants}
         transition={{
-          duration,
-          delay,
+          duration: shouldReduceMotion ? 0 : duration,
+          delay: shouldReduceMotion ? 0 : delay,
           ease: "easeOut",
         }}
-        className={cn("inline-block", className)}
+        className={cn("blur-fade-text inline-block min-w-0 max-w-full", className)}
       >
         {text}
-      </motion.span>
+      </MotionText>
     </div>
   );
 };

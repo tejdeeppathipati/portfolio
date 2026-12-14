@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -14,33 +13,66 @@ import { ArrowUpRight } from "lucide-react";
 const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
+  const profileJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: DATA.name,
+    url: DATA.url,
+    image: new URL(DATA.avatarUrl, DATA.url).toString(),
+    jobTitle: "Software and AI Engineer",
+    description: DATA.description,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Fairfax",
+      addressRegion: "VA",
+      addressCountry: "US",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "George Mason University",
+      url: "https://www.gmu.edu/",
+    },
+    sameAs: Object.values(DATA.contact.social)
+      .map((social) => social.url)
+      .filter((url) => url.startsWith("https://") && url !== "https://x.com/"),
+    knowsAbout: DATA.skills.map((skill) => skill.name),
+  }).replace(/</g, "\\u003c");
+
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: profileJsonLd }}
+      />
       <section id="hero">
         <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1">
+          <div className="flex flex-col justify-between gap-7 md:flex-row md:items-center md:gap-8">
+            <div className="order-2 flex min-w-0 flex-1 flex-col gap-3 md:order-1">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
                 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
                 yOffset={8}
+                as="h1"
                 text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
               />
               <BlurFadeText
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
                 delay={BLUR_FADE_DELAY}
+                as="p"
                 text={DATA.description}
               />
             </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage
+            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 shrink-0 md:order-2">
+              <div className="relative isolate size-36 overflow-hidden rounded-full border border-foreground/10 bg-background shadow-sm ring-1 ring-foreground/10 ring-offset-4 ring-offset-background md:size-40">
+                <img
                   alt={DATA.name}
-                  src={DATA.avatarUrl}
-                  className="object-cover object-center"
+                  src={DATA.portraitUrl}
+                  width={1303}
+                  height={1207}
+                  fetchPriority="high"
+                  className="absolute inset-0 size-full -translate-x-[3%] translate-y-[7%] scale-[1.05] object-cover object-center"
                 />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
+              </div>
             </BlurFade>
           </div>
         </div>
