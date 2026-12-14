@@ -23,9 +23,10 @@ export default function ProjectsSection() {
                         />
                     </div>
                     <div className="flex flex-col gap-y-3 items-center justify-center">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Systems I&apos;ve built</h2>
+                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Things I have built</h2>
                         <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                            Production-minded AI, retrieval, data, and computer-vision projects with an emphasis on reliable architecture.
+                            A few projects where I followed the question far enough to
+                            turn it into working software.
                         </p>
                     </div>
                 </div>

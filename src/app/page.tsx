@@ -7,6 +7,7 @@ import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import HighlightsSection from "@/components/section/highlights-section";
 import ProjectsSection from "@/components/section/projects-section";
+import StorySection from "@/components/section/story-section";
 import WorkSection from "@/components/section/work-section";
 import { ArrowUpRight } from "lucide-react";
 
@@ -171,13 +172,18 @@ export default function Page() {
           <ProjectsSection />
         </BlurFade>
       </section>
-      <section id="highlights">
+      <section id="story">
         <BlurFade delay={BLUR_FADE_DELAY * 13}>
+          <StorySection />
+        </BlurFade>
+      </section>
+      <section id="highlights">
+        <BlurFade delay={BLUR_FADE_DELAY * 15}>
           <HighlightsSection />
         </BlurFade>
       </section>
       <section id="contact">
-        <BlurFade delay={BLUR_FADE_DELAY * 16}>
+        <BlurFade delay={BLUR_FADE_DELAY * 19}>
           <ContactSection />
         </BlurFade>
       </section>

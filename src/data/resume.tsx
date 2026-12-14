@@ -6,6 +6,7 @@ import {
   GraduationCap,
   HomeIcon,
   Lightbulb,
+  BookOpenText,
   Trophy,
 } from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
@@ -26,7 +27,7 @@ export const DATA = {
   description:
     "Software engineer turning complex workflows into reliable AI products.",
   summary:
-    "I’m a Computer Science graduate from [George Mason University](https://www.gmu.edu/) who enjoys turning ambitious ideas into dependable software. My work spans AI agents, retrieval systems, data engineering, and backend APIs—with a focus on clear architecture, measurable reliability, and products people can actually use. I’m currently building solutions for Fortune 500 clients at Coforge and exploring grounded AI systems in my own projects.",
+    "I’m a Computer Science graduate from [George Mason University](https://www.gmu.edu/). Most of my work has landed somewhere between backend engineering and applied AI: moving 50,000+ daily images through cloud data pipelines, building APIs and long-running workflows, researching LLM inference, and creating retrieval systems that know when not to answer. I’m currently building solutions for Fortune 500 clients at Coforge.\n\nI’m especially interested in the less glamorous parts that decide whether intelligent software is actually useful: reliable data, durable state, evaluation, retries, and letting a human step in when the system gets something wrong.",
   avatarUrl: "/tejdeep-pathipati-image.jpeg",
   portraitUrl: "/tejdeep-pathipati-cutout.png",
   skills: [
@@ -48,6 +49,7 @@ export const DATA = {
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/#projects", icon: Code2, label: "Projects" },
+    { href: "/story", icon: BookOpenText, label: "My Story" },
     { href: "/#highlights", icon: Lightbulb, label: "Highlights" },
   ],
   contact: {
@@ -98,12 +100,12 @@ export const DATA = {
       href: "https://miraivant.com",
       badges: [],
       location: "Rockville, MD",
-      title: "Software / AI Engineer",
+      title: "AI / Software Development Intern",
       logoUrl: "/miraivant-logo.png",
-      start: "Jun 2026",
-      end: "Present",
+      start: "May 2026",
+      end: "Sep 2026",
       description:
-        "Designed API contracts and shipped 10+ FastAPI and MongoDB endpoints supporting 500+ job records. Built a multi-stage candidate matching service, expanded backend test coverage by 15%, and created GitHub Actions pipelines that test, containerize, and deploy services to AWS EC2.",
+        "Built 8 FastAPI and MongoDB endpoints plus an asynchronous candidate-matching workflow with persisted state, retries, and human approval checkpoints. Added validation, structured logging, error handling, and automated API tests.",
     },
     {
       company: "Wi-Tronix",
@@ -115,7 +117,7 @@ export const DATA = {
       start: "May 2025",
       end: "Aug 2025",
       description:
-        "Built a fault-tolerant Python and SQL ingestion pipeline processing 50,000+ rail-camera images each day. Designed AWS workflows across S3, Apache Iceberg, and EKS for 5TB+ of ML data, and reduced manual data handoffs by 50% through SuperAnnotate integrations and scheduled synchronization jobs.",
+        "Built a Python ingestion service processing 50,000+ rail-camera images each day. Designed AWS workflows across S3, Apache Iceberg, Athena, and EKS for multi-terabyte ML datasets, reduced query latency by about 40%, and cut manual data handoffs by 50%.",
     },
     {
       company: "Rise Consultancy Edu",
@@ -152,7 +154,7 @@ export const DATA = {
       technologies: ["Next.js", "TypeScript", "FastAPI", "Supabase", "PostgreSQL", "Redis", "Composio"],
       links: [
         {
-          type: "Source",
+          type: "GitHub",
           href: "https://github.com/tejdeeppathipati/Replic",
           icon: <Icons.github className="size-3" />,
         },
@@ -171,7 +173,7 @@ export const DATA = {
       technologies: ["React", "TypeScript", "Python", "FastAPI", "LangGraph", "MongoDB"],
       links: [
         {
-          type: "Source",
+          type: "GitHub",
           href: "https://github.com/tejdeeppathipati/short-term-relocation-agent",
           icon: <Icons.github className="size-3" />,
         },
@@ -190,7 +192,7 @@ export const DATA = {
       technologies: ["Python", "FastAPI", "React", "PostgreSQL", "pgvector", "Docker", "Gemini"],
       links: [
         {
-          type: "Source",
+          type: "GitHub",
           href: "https://github.com/tejdeeppathipati/FINRA-Compliance-RAG-System",
           icon: <Icons.github className="size-3" />,
         },
@@ -209,7 +211,7 @@ export const DATA = {
       technologies: ["Python", "FastAPI", "Next.js", "YOLO", "OpenCV", "Modal"],
       links: [
         {
-          type: "Source",
+          type: "GitHub",
           href: "https://github.com/tejdeeppathipati/TennisIQ",
           icon: <Icons.github className="size-3" />,
         },
@@ -224,7 +226,7 @@ export const DATA = {
       title: "Research Assistant · LLM Watermarking",
       organization: "George Mason University",
       description:
-        "Prototyped token-level sampling changes in vLLM and experimented with GPU activation capture using CUDA streams.",
+        "Prototyping token-level sampling changes in vLLM and benchmarking GPU activation capture with a focus on preserving inference throughput.",
       icon: FlaskConical,
     },
     {
@@ -232,7 +234,7 @@ export const DATA = {
       title: "Teaching Assistant · Java & Python",
       organization: "George Mason University",
       description:
-        "Mentored 60+ students in object-oriented programming, data structures, and systematic debugging.",
+        "Mentored 50+ students through labs, code reviews, and one-on-one guidance in object-oriented programming, data structures, and systematic debugging.",
       icon: GraduationCap,
     },
     {
@@ -245,10 +247,10 @@ export const DATA = {
     },
     {
       category: "Hackathons",
-      title: "2-Time Hackathon Finalist",
-      organization: "HackPrinceton · HoyaHacks",
+      title: "5-Time Hackathon Winner",
+      organization: "Product, AI, and engineering competitions",
       description:
-        "Finalist at HackPrinceton and HoyaHacks, with hands-on participation in more than ten hackathons.",
+        "Built and presented working products under tight team and time constraints, from AI social automation to computer vision for smarter buildings.",
       icon: Trophy,
     },
   ],
