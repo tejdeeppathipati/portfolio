@@ -35,7 +35,7 @@ export default function StoryPage() {
         <div className="mt-6 space-y-2 leading-relaxed text-muted-foreground md:text-lg">
           <p>A resume can tell you what I have done.</p>
           <p>It is not very good at explaining how I ended up doing any of it.</p>
-          <p className="font-medium text-foreground">So this is the other version.</p>
+          <p className="text-foreground"><strong>So this is the other version.</strong></p>
         </div>
       </header>
 
@@ -44,21 +44,24 @@ export default function StoryPage() {
       </article>
 
       <footer className="mt-14 border-t pt-10">
-        <p className="text-lg font-medium leading-relaxed">
-          Anyway, that is the version of me that does not fit very well into
-          bullet points.
+        <p className="text-lg leading-relaxed">
+          <strong>
+            Anyway, that is the version of me that does not fit very well into
+            bullet points.
+          </strong>
         </p>
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
-          If you are building something, have a weird idea, think I am
-          completely wrong about something, or just want to talk about software,
-          startups, AI, football, or life in general, say hi.
+          If you&apos;re working on something interesting, have an idea you want
+          to bounce off someone, or just enjoy a good conversation about
+          technology, business, Formula 1, or life in general, I&apos;d love to
+          hear from you.
         </p>
         <Link
           href={`mailto:${DATA.contact.email}`}
           className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-blue-500 hover:underline underline-offset-4"
         >
           <Mail className="size-4" aria-hidden />
-          Say hi
+          <strong>Say hi</strong>
         </Link>
       </footer>
     </main>

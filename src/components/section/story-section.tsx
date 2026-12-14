@@ -16,7 +16,7 @@ export default function StorySection() {
         <p className="max-w-lg text-balance leading-relaxed text-muted-foreground">
           A resume can tell you what I have done. It is not very good at
           explaining how Siri, moving from India at sixteen, teaching code, and
-          a pile of unfinished prototypes all connect.
+          working directly with customers all connect.
         </p>
         <Link
           href="/story"
